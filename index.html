@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genetik-Labor Klasse 10 – Allele, Genotyp, Meiose &amp; Kreuzungsschema</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8faff;
+      --text: #152238;
+      --muted: #4b5d78;
+      --border: #d7e0ee;
+      --primary: #1d5fd6;
+      --primary-dark: #15459e;
+      --primary-soft: #eaf1fd;
+      --maternal: #e11d48;
+      --maternal-soft: #ffe4e6;
+      --paternal: #0284c7;
+      --paternal-soft: #e0f2fe;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --error: #b91c1c;
+      --error-soft: #fee2e2;
+      --shadow: 0 8px 24px rgba(21, 34, 56, 0.07);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Kopfbereich */
+    header {
+      background: linear-gradient(135deg, #0f2952 0%, #1d5fd6 100%);
+      color: #ffffff;
+      padding: 24px 20px 34px;
+      box-shadow: 0 4px 18px rgba(15, 41, 82, 0.18);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    header h1 {
+      margin: 10px 0 6px;
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 840px;
+      font-size: 0.97rem;
+    }
+
+    /* Navigation über Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: -20px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+      padding-bottom: 44px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Karten & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h2,
+    .card-header h3 {
+      margin: 0;
+      font-size: 1.18rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 20px;
+    }
+
+    /* Buttons & Steuerelemente */
+    .action-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .action-btn:active {
+      transform: scale(0.99);
+    }
+
+    .action-btn.secondary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(29, 95, 214, 0.25);
+    }
+
+    .action-btn.secondary:hover {
+      background: #dce8fc;
+    }
+
+    .action-btn.success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .action-btn.outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .action-btn.outline.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    select,
+    input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    select:focus,
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: 2px solid rgba(29, 95, 214, 0.22);
+      border-color: var(--primary);
+    }
+
+    /* Chromosomen-Explorer */
+    .chrom-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .chrom-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chrom-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .chrom-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .chrom-tag.mat {
+      background: var(--maternal-soft);
+      color: var(--maternal);
+    }
+
+    .chrom-tag.pat {
+      background: var(--paternal-soft);
+      color: var(--paternal);
+    }
+
+    .chrom-rod {
+      position: relative;
+      width: 34px;
+      height: 170px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .chrom-rod:hover {
+      transform: scale(1.04);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .chrom-rod.mat {
+      background: linear-gradient(180deg, #fda4af 0%, #e11d48 100%);
+      border: 2px solid #9f1239;
+    }
+
+    .chrom-rod.pat {
+      background: linear-gradient(180deg, #7dd3fc 0%, #0284c7 100%);
+      border: 2px solid #075985;
+    }
+
+    .centromere {
+      width: 42px;
+      height: 14px;
+      background: #ffffff;
+      border: 2px solid #334155;
+      border-radius: 8px;
+      z-index: 2;
+    }
+
+    .locus-band {
+      position: absolute;
+      left: -14px;
+      right: -14px;
+      top: 34px;
+      background: #ffffff;
+      border: 2px solid #1e293b;
+      border-radius: 8px;
+      padding: 2px 6px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      z-index: 3;
+    }
+
+    .locus-band.second {
+      top: auto;
+      bottom: 28px;
+    }
+
+    .info-callout {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+
+    .phenotype-preview {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .flower-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 3px solid #334155;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.12);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Meiose-Simulation */
+    .meiosis-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .meiosis-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .meiosis-stepper {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .step-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .step-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .meiosis-canvas-wrap {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .meiosis-canvas-wrap svg {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .meiosis-explanation {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    /* Zusatzaufgabe zur alternativen Anordnung */
+    .extra-task-box {
+      background: linear-gradient(180deg, #f9fbff 0%, #ffffff 100%);
+      border: 1.5px solid rgba(29, 95, 214, 0.3);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .extra-badge {
+      display: inline-block;
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid rgba(180, 83, 9, 0.28);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .info-text-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin: 10px 0 14px;
+    }
+
+    /* Kreuzungsschema-Labor */
+    .control-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+
+    .zygote-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .zygote-chip {
+      background: var(--primary-soft);
+      border: 1px solid rgba(29, 95, 214, 0.25);
+      color: var(--primary-dark);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .zygote-chip.highlight {
+      background: var(--primary);
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    .punnett-scroll {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table.punnett {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
+      font-size: 0.9rem;
+    }
+
+    table.punnett th,
+    table.punnett td {
+      border: 1px solid var(--border);
+      padding: 9px 8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    table.punnett th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    table.punnett th.corner {
+      background: #eef3fb;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    table.punnett td.cell-highlight {
+      background: var(--primary-soft);
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+
+    .cell-geno {
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: block;
+    }
+
+    .cell-pheno {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .pheno-swatch {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid #334155;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    .cell-input {
+      width: 100%;
+      max-width: 92px;
+      padding: 5px 6px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+    }
+
+    .cell-input.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .cell-input.wrong {
+      border-color: var(--error);
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    .ratio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .ratio-row {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .ratio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Aufgaben & PDF-Export */
+    .student-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .task-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--surface-alt);
+      margin-bottom: 14px;
+    }
+
+    .task-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 6px;
+    }
+
+    textarea.solution-area {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #ffffff;
+      color: var(--text);
+      resize: vertical;
+      margin-top: 8px;
+    }
+
+    .save-feedback {
+      font-size: 0.82rem;
+      color: var(--success);
+      font-weight: 600;
+      margin-top: 6px;
+      min-height: 1.2em;
+    }
+
+    /* Druckansicht für PDF-Export */
+    #print-sheet {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+
+      header,
+      nav.nav-tabs,
+      .tab-panel,
+      footer,
+      .action-btn,
+      .save-feedback,
+      .meiosis-controls,
+      .meiosis-stepper {
+        display: none !important;
+      }
+
+      #print-sheet {
+        display: block !important;
+        padding: 0;
+        margin: 0;
+      }
+
+      .print-header {
+        border-bottom: 2px solid #0f2952;
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+      }
+
+      .print-meta {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        background: #f1f5f9;
+        padding: 8px 12px;
+        border-radius: 6px;
+        margin-top: 8px;
+        font-size: 10pt;
+      }
+
+      .print-task {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+        page-break-inside: avoid;
+      }
+
+      .print-answer {
+        margin-top: 8px;
+        padding: 8px 10px;
+        background: #f8fafc;
+        border-left: 3px solid #1d5fd6;
+        white-space: pre-wrap;
+        min-height: 36px;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px 32px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <span class="badge">Biologie · Klasse 10 (Gymnasium) · Genetik</span>
+        <button type="button" class="action-btn secondary" id="header-pdf-btn">Als PDF speichern</button>
+      </div>
+      <h1>Genetik-Labor: Allele, Genotyp, Meiose &amp; Kreuzungsschema</h1>
+      <p>Untersuche homologe Chromosomenpaare, simuliere die Meiose, erstelle Kreuzungsschemas für 1 und 2 Merkmale und halte deine eigenen Lösungen für den PDF-Export fest.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="nav-tabs" aria-label="Bereiche der Lern-App">
+      <button type="button" class="tab-btn active" data-tab="tab-chromosomes">1. Chromosomenebene &amp; Meiose</button>
+      <button type="button" class="tab-btn" data-tab="tab-crossing">2. Kreuzungsschema-Labor (1 &amp; 2 Merkmale)</button>
+      <button type="button" class="tab-btn" data-tab="tab-tasks">3. Aufgaben &amp; PDF-Export</button>
+    </nav>
+
+    <!-- ==================== TAB 1: CHROMOSOMENEBENE & MEIOSE ==================== -->
+    <section id="tab-chromosomes" class="tab-panel active">
+      <div class="grid-2">
+        <!-- Chromosomen-Explorer -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Homologe Chromosomen, Genort, Allele &amp; Genotyp</h2>
+            <span class="badge" style="background:var(--primary-soft); color:var(--primary); border-color:transparent;">Diploid (2n)</span>
+          </div>
+          <p class="muted">Klicke auf ein Chromosom oder einen Genort (Locus), um Erläuterungen zu erhalten, und ändere die Allele auf dem mütterlichen bzw. väterlichen Chromosom.</p>
+
+          <div class="control-bar">
+            <div class="control-group">
+              <label for="explorer-trait-select">Merkmal / Genort-Modell</label>
+              <select id="explorer-trait-select">
+                <option value="flower">1 Merkmal: Blütenfarbe (A = rot/dominant, a = weiß)</option>
+                <option value="pea-single">1 Merkmal: Samenform (R = glatt/dominant, r = runzelig)</option>
+                <option value="pea-double">2 Merkmale: Samenform (R/r) &amp; Samenfarbe (Y/y)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="explorer-dominance-select">Vererbungsart (bei A/a)</label>
+              <select id="explorer-dominance-select">
+                <option value="dominant-recessive">Dominant-rezessiv</option>
+                <option value="intermediate">Intermediär (Mischtyp)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-bar" id="allele-selectors-container"></div>
+
+          <div class="chrom-stage">
+            <div class="chrom-col">
+              <span class="chrom-tag mat">Mütterliches Chromosom</span>
+              <div class="chrom-rod mat" id="mat-chrom-rod" title="Klicken für Erläuterung zum mütterlichen Chromosom">
+                <div class="locus-band" id="mat-locus-1" data-info="locus1">A</div>
+                <div class="centromere"></div>
+                <div class="locus-band second" id="mat-locus-2" data-info="locus2" style="display:none;">Y</div>
+              </div>
+              <small class="muted">Von der Mutter geerbt</small>
+            </div>
+
+            <div class="chrom-col">
+              <span class="chrom-tag pat">Väterliches Chromosom</span>
+              <div class="chrom-rod pat" id="pat-chrom-rod" title="Klicken für Erläuterung zum väterlichen Chromosom">
+                <div class="locus-band" id="pat-locus-1" data-info="locus1">a</div>
+                <div class="centromere"></div>
+                <div class="locus-band second" id="pat-locus-2" data-info="locus2" style="display:none;">y</div>
+              </div>
+              <small class="muted">Vom Vater geerbt</small>
+            </div>
+          </div>
+
+          <div class="stat-pills" id="explorer-pills"></div>
+
+          <div class="phenotype-preview">
+            <div class="flower-circle" id="explorer-swatch">Aa</div>
+            <div>
+              <div style="font-weight:700;" id="explorer-pheno-title">Phänotyp: Rot (dominant)</div>
+              <div class="muted" id="explorer-pheno-desc">Das dominante Allel A setzt sich gegenüber dem rezessiven Allel a durch.</div>
+            </div>
+          </div>
+
+          <div class="info-callout" id="explorer-info-box">
+            <strong>Erläuterung:</strong> Ein <em>Gen</em> ist ein Abschnitt auf der DNA mit Bauplan-Information; sein fester Platz auf dem Chromosom heißt <em>Genort (Locus)</em>. Konkrete Ausprägungsvarianten desselben Gens sind <em>Allele</em>, und ihre Kombination bildet den <em>Genotyp</em>.
+          </div>
+        </div>
+
+        <!-- 4-Phasen-Meiose-Simulation -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Meiose-Simulation (4 Phasen)</h2>
+            <span class="badge" id="meiosis-mode-badge" style="background:var(--primary-soft); color:var(--primary); border-color:transparent;">1 Paar: Rr</span>
+          </div>
+          <p class="muted">Verfolge, wie aus einer diploiden Zelle durch Replikation, Reduktionsteilung (Meiose I) und Äquationsteilung (Meiose II) vier haploide Zellen mit verteilten Allelen entstehen.</p>
+
+          <div class="meiosis-controls">
+            <button type="button" class="action-btn outline active" data-meiosis-mode="single">1 Chromosomenpaar (Rr)</button>
+            <button type="button" class="action-btn outline" data-meiosis-mode="double-std">2 Paare: Standardanordnung (RrYy)</button>
+            <button type="button" class="action-btn outline" data-meiosis-mode="double-alt">2 Paare: Alternative Anordnung (RrYy)</button>
+          </div>
+
+          <div class="meiosis-stepper">
+            <button type="button" class="step-btn active" data-step="0">1. Interphase (G1)<br><small>Diploid, 1-Chromatid</small></button>
+            <button type="button" class="step-btn" data-step="1">2. S-Phase<br><small>DNA-Replikation (2-Chromatid)</small></button>
+            <button type="button" class="step-btn" data-step="2">3. Meiose I<br><small>Homologe trennen sich</small></button>
+            <button type="button" class="step-btn" data-step="3">4. Meiose II<br><small>4 haploide Zellen</small></button>
+          </div>
+
+          <div class="meiosis-controls">
+            <button type="button" class="action-btn" id="meiosis-play-btn">▶ Abspielen</button>
+            <button type="button" class="action-btn secondary" id="meiosis-prev-btn">◀ Zurück</button>
+            <button type="button" class="action-btn secondary" id="meiosis-next-btn">Weiter ▶</button>
+            <button type="button" class="action-btn outline" id="meiosis-reset-btn">↺ Neustart</button>
+          </div>
+
+          <div class="meiosis-canvas-wrap" id="meiosis-svg-container"></div>
+
+          <div class="meiosis-explanation" id="meiosis-phase-text"></div>
+        </div>
+      </div>
+
+      <!-- Zusatzaufgabe für schnelle Lernende zur alternativen Anordnung -->
+      <div class="card extra-task-box">
+        <div class="card-header">
+          <div>
+            <h3>Zusatzaufgabe: Standardanordnung vs. Alternative Anordnung in der Meiose I</h3>
+            <span class="muted">Vertiefende Knobel- &amp; Transferaufgabe für schnelle Bearbeitende</span>
+          </div>
+          <span class="extra-badge">Zusatzaufgabe</span>
+        </div>
+        <div class="info-text-box">
+          <strong>Info-Text zur Anordnung homologer Chromosomenpaare:</strong><br>
+          Bei einem Organismus mit zwei verschiedenen Merkmalspaaren auf getrennten homologen Chromosomenpaaren (z. B. <code>RrYy</code> mit <code>R</code> = glatt, <code>r</code> = runzelig sowie <code>Y</code> = gelb, <code>y</code> = grün) richten sich die Chromosomenpaare in der Metaphase I zufällig in der Äquatorialebene aus. Bei der <strong>Standardanordnung</strong> liegen z. B. <code>R</code> und <code>Y</code> auf derselben Seite und <code>r</code> und <code>y</code> auf der anderen. Bei der <strong>alternativen Anordnung</strong> ist ein Chromosomenpaar gedreht ausgerichtet, sodass z. B. <code>R</code> mit <code>y</code> und <code>r</code> mit <code>Y</code> zusammentreffen. Beide Anordnungen treten im Mittel etwa gleich häufig auf (ca. 50 % : 50 %). Liegen zwei Gene hingegen sehr eng benachbart auf demselben Chromosom (Genkopplung), werden sie meist gemeinsam vererbt, sofern kein Crossing-over stattfindet.
+        </div>
+        <p style="margin:0 0 6px;"><strong>Zusatzaufgabe:</strong> Erkläre, warum für das Entstehen aller vier Gametentypen (<code>RY</code>, <code>Ry</code>, <code>rY</code>, <code>ry</code>) beide Anordnungen notwendig sind und beurteile, was sich für die Häufigkeit der Kombinationen ändern würde, wenn zwei Gene eng gekoppelt auf demselben Chromosom liegen und nur selten ein Crossing-over auftritt.</p>
+        <textarea class="solution-area" id="extra-alt-arrangement-input" data-task-id="task-alt-arrangement" placeholder="Schreibe hier deine Erklärung, Beurteilung und Begründung zur Zusatzaufgabe..."></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div class="save-feedback" id="feedback-task-alt-arrangement"></div>
+          <button type="button" class="action-btn secondary save-task-btn" data-task-id="task-alt-arrangement" data-input-id="extra-alt-arrangement-input">Zusatzaufgabe speichern</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KREUZUNGSSCHEMA-LABOR ==================== -->
+    <section id="tab-crossing" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Kreuzungsschema-Generator &amp; Kombinationsquadrat</h2>
+          <span class="badge" style="background:var(--primary-soft); color:var(--primary); border-color:transparent;">P → F1 / F2</span>
+        </div>
+        <p class="muted">Wähle die Merkmalanzahl, die Vererbungsart und die Genotypen der Eltern. Fahre mit der Maus über eine Zelle des Kombinationsquadrats, um die zugehörigen Zygoten-Kombinationen hervorzuheben.</p>
+
+        <div class="control-bar">
+          <div class="control-group">
+            <label for="cross-trait-count">Anzahl der Merkmale</label>
+            <select id="cross-trait-count">
+              <option value="1">1 Merkmal (2×2-Kombinationsquadrat)</option>
+              <option value="2">2 Merkmale (4×4-Kombinationsquadrat)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="cross-inheritance">Vererbungsart</label>
+            <select id="cross-inheritance">
+              <option value="dominant-recessive">Dominant-rezessiv</option>
+              <option value="intermediate">Intermediär (Mischtyp)</option>
+            </select>
+          </div>
+
+          <div class="control-group" id="parent1-group">
+            <label for="parent1-select">Elternteil 1 (Genotyp)</label>
+            <select id="parent1-select"></select>
+          </div>
+
+          <div class="control-group" id="parent2-group">
+            <label for="parent2-select">Elternteil 2 (Genotyp)</label>
+            <select id="parent2-select"></select>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px;">
+          <button type="button" class="action-btn secondary" id="preset-testcross-btn">Testkreuzung einstellen</button>
+          <button type="button" class="action-btn outline" id="toggle-fill-mode-btn">✏ Selber-ausfüllen-Modus: AUS</button>
+          <button type="button" class="action-btn success" id="check-grid-btn" style="display:none;">Eingaben prüfen</button>
+          <button type="button" class="action-btn secondary" id="hint-grid-btn" style="display:none;">Lösungshilfe einblenden</button>
+          <span id="grid-feedback" class="save-feedback" style="margin-top:0;"></span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="ratio-row">
+            <div style="font-weight:700; font-size:0.9rem;">Zygoten von Elternteil 1</div>
+            <div class="zygote-strip" id="p1-zygotes"></div>
+          </div>
+          <div class="ratio-row">
+            <div style="font-weight:700; font-size:0.9rem;">Zygoten von Elternteil 2</div>
+            <div class="zygote-strip" id="p2-zygotes"></div>
+          </div>
+        </div>
+
+        <div class="punnett-scroll" id="punnett-container"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3>Genotyp-Verteilung der Nachkommen</h3>
+          </div>
+          <div class="ratio-list" id="geno-distribution"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Phänotyp-Verteilung der Nachkommen</h3>
+          </div>
+          <div class="ratio-list" id="pheno-distribution"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: AUFGABEN & PDF-EXPORT ==================== -->
+    <section id="tab-tasks" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Arbeitsblatt &amp; eigene Lösungen (PDF-Export)</h2>
+          <button type="button" class="action-btn" id="tab-pdf-btn">Als PDF speichern</button>
+        </div>
+        <p class="muted">Trage deinen Namen, das Datum und deine Antworten zu den Aufgaben ein. Über „Als PDF speichern“ öffnet sich die Druckansicht, in der du dein ausgefülltes Arbeitsblatt als PDF sichern oder ausdrucken kannst.</p>
+
+        <div class="student-meta-grid">
+          <div>
+            <label for="student-name" style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:4px;">Name, Vorname</label>
+            <input type="text" id="student-name" placeholder="z. B. Max Mustermann" />
+          </div>
+          <div>
+            <label for="student-class" style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:4px;">Klasse / Kurs</label>
+            <input type="text" id="student-class" placeholder="z. B. 10a · Biologie" />
+          </div>
+          <div>
+            <label for="student-date" style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:4px;">Datum</label>
+            <input type="text" id="student-date" placeholder="z. B. 30.11.2026" />
+          </div>
+        </div>
+      </div>
+
+      <div id="tasks-container"></div>
+    </section>
+  </main>
+
+  <!-- Druckansicht für window.print() -->
+  <div id="print-sheet">
+    <div class="print-header">
+      <h1 style="margin:0 0 4px; font-size:16pt;">Genetik-Labor Klasse 10 – Schülerlösungen</h1>
+      <div class="print-meta" id="print-meta-bar"></div>
+    </div>
+    <div id="print-tasks-list"></div>
+  </div>
+
+  <footer>
+    Genetik-Lernapp für die Klasse 10 (Gymnasium) · Alle Eingaben werden lokal im Browser gespeichert.
+  </footer>
+
+  <script>
+    /**
+     * Zentrale Datenstruktur und Zustand der Lern-App.
+     * Alle Eingaben werden mit try/catch abgesichert in localStorage gespeichert.
+     */
+    const STORAGE_KEY = "genetik_klasse10_state_v1";
+
+    const TASKS_DATA = [
+      {
+        id: "task-1",
+        title: "Aufgabe 1: Genort, Allel und Genotyp auf homologen Chromosomen",
+        prompt: "Erkläre den Unterschied zwischen einem Allel und dem Genotyp am Beispiel einer Pflanze mit dem Genotyp Aa für die Blütenfarbe. Gehe dabei auf den Genort und die Herkunft der beiden homologen Chromosomen ein."
+      },
+      {
+        id: "task-2",
+        title: "Aufgabe 2: Meiose und Verteilung von Allelen",
+        prompt: "Erläutere, in welchem Schritt der Meiose die beiden Allele eines heterozygoten Merkmalspaares (z. B. R und r) voneinander getrennt werden und welche Bedeutung dies für die Bildung der Keimzellen hat."
+      },
+      {
+        id: "task-3",
+        title: "Aufgabe 3: Monohybrider Erbgang & Kombinationsquadrat",
+        prompt: "Erstelle im Kreuzungsschema-Labor die Kreuzung Aa × Aa (sowohl dominant-rezessiv als auch intermediär). Vergleiche die Genotyp- und Phänotyp-Verhältnisse und begründe die Unterschiede."
+      },
+      {
+        id: "task-4",
+        title: "Aufgabe 4: Dihybrider Erbgang mit zwei Merkmalen",
+        prompt: "Betrachte die Kreuzung RrYy × RrYy bei zwei unabhängig vererbten Merkmalen. Gib an, welche Zygoten-Kombinationen entstehen und leite her, wie das Phänotyp-Verhältnis 9 : 3 : 3 : 1 zustande kommt."
+      },
+      {
+        id: "task-5",
+        title: "Aufgabe 5: Testkreuzung anwenden und begründen",
+        prompt: "Ein Organismus zeigt das dominante Merkmal (z. B. glatte Samen), sein Genotyp ist aber unbekannt. Beschreibe mithilfe einer Testkreuzung, wie du zwischen reinerbigem (RR) und mischerbigem (Rr) Genotyp unterscheiden kannst."
+      }
+    ];
+
+    const appState = {
+      activeTab: "tab-chromosomes",
+      student: {
+        name: "",
+        className: "",
+        date: ""
+      },
+      answers: {
+        "task-alt-arrangement": "",
+        "task-1": "",
+        "task-2": "",
+        "task-3": "",
+        "task-4": "",
+        "task-5": ""
+      },
+      explorer: {
+        traitMode: "flower",
+        dominance: "dominant-recessive",
+        matA: "A",
+        patA: "a",
+        matB: "Y",
+        patB: "y"
+      },
+      meiosis: {
+        mode: "single", // 'single' | 'double-std' | 'double-alt'
+        step: 0,        // 0..3
+        playing: false
+      },
+      crossing: {
+        traitCount: 1,
+        inheritance: "dominant-recessive",
+        parent1: "Aa",
+        parent2: "Aa",
+        fillMode: false,
+        userGrid: {}
+      }
+    };
+
+    let meiosisTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.student) Object.assign(appState.student, parsed.student);
+        if (parsed.answers) Object.assign(appState.answers, parsed.answers);
+        if (parsed.explorer) Object.assign(appState.explorer, parsed.explorer);
+        if (parsed.crossing) {
+          Object.assign(appState.crossing, {
+            traitCount: parsed.crossing.traitCount || 1,
+            inheritance: parsed.crossing.inheritance || "dominant-recessive",
+            parent1: parsed.crossing.parent1 || "Aa",
+            parent2: parsed.crossing.parent2 || "Aa",
+            fillMode: Boolean(parsed.crossing.fillMode),
+            userGrid: parsed.crossing.userGrid || {}
+          });
+        }
+      } catch (err) {
+        console.warn("Speicherstand konnte nicht geladen werden:", err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          student: appState.student,
+          answers: appState.answers,
+          explorer: appState.explorer,
+          crossing: appState.crossing
+        }));
+      } catch (err) {
+        console.warn("Speicherstand konnte nicht gesichert werden:", err);
+      }
+    }
+
+    function showFeedback(elementId, message, isError = false) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.textContent = message;
+      el.style.color = isError ? "var(--error)" : "var(--success)";
+    }
+
+    /* ==================== TAB-NAVIGATION ==================== */
+    function initTabs() {
+      const buttons = document.querySelectorAll(".tab-btn");
+      const panels = document.querySelectorAll(".tab-panel");
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.tab;
+          appState.activeTab = targetId;
+
+          buttons.forEach((b) => b.classList.toggle("active", b.dataset.tab === targetId));
+          panels.forEach((p) => p.classList.toggle("active", p.id === targetId));
+
+          if (targetId === "tab-chromosomes") {
+            renderMeiosisSVG();
+          } else if (targetId === "tab-crossing") {
+            renderCrossingLab();
+          } else if (targetId === "tab-tasks") {
+            renderTasksTab();
+          }
+        });
+      });
+    }
+
+    /* ==================== TAB 1: CHROMOSOMEN-EXPLORER ==================== */
+    function getExplorerConfig() {
+      const mode = appState.explorer.traitMode;
+      if (mode === "pea-single") {
+        return {
+          hasSecond: false,
+          alleles1: ["R", "r"],
+          label1: "Samenform (R/r)",
+          dom1: "R",
+          rec1: "r",
+          phenoFn: (g1) => {
+            if (g1 === "RR" || g1 === "Rr" || g1 === "rR") {
+              return {
+                title: "Phänotyp: Glatte Samen",
+                desc: "Das dominante Allel R sorgt für glatte Samen (auch bei mischerbigem Genotyp Rr).",
+                color: "#84cc16",
+                textColor: "#1a2e05",
+                badge: g1
+              };
+            }
+            return {
+              title: "Phänotyp: Runzelige Samen",
+              desc: "Nur bei reinerbig rezessivem Genotyp rr entstehen runzelige Samen.",
+              color: "#d9f99d",
+              textColor: "#1a2e05",
+              badge: "rr"
+            };
+          }
+        };
+      }
+
+      if (mode === "pea-double") {
+        return {
+          hasSecond: true,
+          alleles1: ["R", "r"],
+          alleles2: ["Y", "y"],
+          label1: "Samenform (R/r)",
+          label2: "Samenfarbe (Y/y)",
+          dom1: "R",
+          rec1: "r",
+          dom2: "Y",
+          rec2: "y",
+          phenoFn: (g1, g2) => {
+            const smooth = g1.includes("R");
+            const yellow = g2.includes("Y");
+            return {
+              title: `Phänotyp: ${smooth ? "Glatt" : "Runzelig"} & ${yellow ? "Gelb" : "Grün"}`,
+              desc: `Merkmal 1 (${g1}) führt zu ${smooth ? "glatten" : "runzeligen"} Samen, Merkmal 2 (${g2}) zu ${yellow ? "gelber" : "grüner"} Farbe.`,
+              color: yellow ? "#facc15" : "#4ade80",
+              textColor: "#1e293b",
+              badge: `${g1}${g2}`
+            };
+          }
+        };
+      }
+
+      // Standard: Blütenfarbe A/a
+      return {
+        hasSecond: false,
+        alleles1: ["A", "a"],
+        label1: "Blütenfarbe (A/a)",
+        dom1: "A",
+        rec1: "a",
+        phenoFn: (g1) => {
+          const isInter = appState.explorer.dominance === "intermediate";
+          const sorted = g1.split("").sort().join("");
+          if (sorted === "AA") {
+            return {
+              title: "Phänotyp: Rot (reinerbig / homozygot)",
+              desc: "Beide homologen Chromosomen tragen das Allel A → kräftig rote Blüte.",
+              color: "#e11d48",
+              textColor: "#ffffff",
+              badge: "AA"
+            };
+          }
+          if (sorted === "aa") {
+            return {
+              title: "Phänotyp: Weiß (reinerbig / homozygot)",
+              desc: "Beide homologen Chromosomen tragen das Allel a → weiße Blüte.",
+              color: "#ffffff",
+              textColor: "#1e293b",
+              badge: "aa"
+            };
+          }
+          if (isInter) {
+            return {
+              title: "Phänotyp: Rosa (mischerbig / heterozygot, intermediär)",
+              desc: "Bei intermediärer Vererbung entsteht bei Aa eine Zwischenstufe (rosa).",
+              color: "#fda4af",
+              textColor: "#4c0519",
+              badge: "Aa"
+            };
+          }
+          return {
+            title: "Phänotyp: Rot (mischerbig / heterozygot, dominant-rezessiv)",
+            desc: "Bei dominant-rezessiver Vererbung überdeckt A das rezessive Allel a → rote Blüte.",
+            color: "#e11d48",
+            textColor: "#ffffff",
+            badge: "Aa"
+          };
+        }
+      };
+    }
+
+    function renderExplorer() {
+      const cfg = getExplorerConfig();
+      const selectorBox = document.getElementById("allele-selectors-container");
+      const domSelectWrap = document.getElementById("explorer-dominance-select").parentElement;
+      domSelectWrap.style.display = appState.explorer.traitMode === "flower" ? "block" : "none";
+
+      // Sicherstellen, dass ausgewählte Allele zum Merkmal passen
+      if (!cfg.alleles1.includes(appState.explorer.matA)) appState.explorer.matA = cfg.alleles1[0];
+      if (!cfg.alleles1.includes(appState.explorer.patA)) appState.explorer.patA = cfg.alleles1[1] || cfg.alleles1[0];
+      if (cfg.hasSecond) {
+        if (!cfg.alleles2.includes(appState.explorer.matB)) appState.explorer.matB = cfg.alleles2[0];
+        if (!cfg.alleles2.includes(appState.explorer.patB)) appState.explorer.patB = cfg.alleles2[1] || cfg.alleles2[0];
+      }
+
+      let html = `
+        <div class="control-group">
+          <label for="sel-mat-1">Mütterliches Allel (${cfg.label1})</label>
+          <select id="sel-mat-1">
+            ${cfg.alleles1.map((al) => `<option value="${al}" ${appState.explorer.matA === al ? "selected" : ""}>Allel ${al}</option>`).join("")}
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="sel-pat-1">Väterliches Allel (${cfg.label1})</label>
+          <select id="sel-pat-1">
+            ${cfg.alleles1.map((al) => `<option value="${al}" ${appState.explorer.patA === al ? "selected" : ""}>Allel ${al}</option>`).join("")}
+          </select>
+        </div>
+      `;
+
+      if (cfg.hasSecond) {
+        html += `
+          <div class="control-group">
+            <label for="sel-mat-2">Mütterliches Allel (${cfg.label2})</label>
+            <select id="sel-mat-2">
+              ${cfg.alleles2.map((al) => `<option value="${al}" ${appState.explorer.matB === al ? "selected" : ""}>Allel ${al}</option>`).join("")}
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="sel-pat-2">Väterliches Allel (${cfg.label2})</label>
+            <select id="sel-pat-2">
+              ${cfg.alleles2.map((al) => `<option value="${al}" ${appState.explorer.patB === al ? "selected" : ""}>Allel ${al}</option>`).join("")}
+            </select>
+          </div>
+        `;
+      }
+
+      selectorBox.innerHTML = html;
+
+      document.getElementById("sel-mat-1").addEventListener("change", (e) => {
+        appState.explorer.matA = e.target.value;
+        saveState();
+        renderExplorer();
+      });
+      document.getElementById("sel-pat-1").addEventListener("change", (e) => {
+        appState.explorer.patA = e.target.value;
+        saveState();
+        renderExplorer();
+      });
+
+      const matLocus1 = document.getElementById("mat-locus-1");
+      const patLocus1 = document.getElementById("pat-locus-1");
+      const matLocus2 = document.getElementById("mat-locus-2");
+      const patLocus2 = document.getElementById("pat-locus-2");
+
+      matLocus1.textContent = appState.explorer.matA;
+      patLocus1.textContent = appState.explorer.patA;
+
+      let genotypeText = [appState.explorer.matA, appState.explorer.patA].sort().join("");
+      let zygosityText1 = appState.explorer.matA === appState.explorer.patA ? "homozygot (reinerbig)" : "heterozygot (mischerbig)";
+      let pillsHtml = `<span class="pill">Genotyp: <strong>${genotypeText}</strong></span><span class="pill">Merkmal 1: ${zygosityText1}</span>`;
+
+      if (cfg.hasSecond) {
+        matLocus2.style.display = "block";
+        patLocus2.style.display = "block";
+        matLocus2.textContent = appState.explorer.matB;
+        patLocus2.textContent = appState.explorer.patB;
+
+        document.getElementById("sel-mat-2").addEventListener("change", (e) => {
+          appState.explorer.matB = e.target.value;
+          saveState();
+          renderExplorer();
+        });
+        document.getElementById("sel-pat-2").addEventListener("change", (e) => {
+          appState.explorer.patB = e.target.value;
+          saveState();
+          renderExplorer();
+        });
+
+        const g2 = [appState.explorer.matB, appState.explorer.patB].sort().join("");
+        genotypeText = `${genotypeText}${g2}`;
+        const zygosityText2 = appState.explorer.matB === appState.explorer.patB ? "homozygot" : "heterozygot";
+        pillsHtml = `<span class="pill">Genotyp: <strong>${genotypeText}</strong></span><span class="pill">Locus 1: ${zygosityText1}</span><span class="pill">Locus 2: ${zygosityText2}</span>`;
+      } else {
+        matLocus2.style.display = "none";
+        patLocus2.style.display = "none";
+      }
+
+      document.getElementById("explorer-pills").innerHTML = pillsHtml;
+
+      const g1Sorted = [appState.explorer.matA, appState.explorer.patA].sort().join("");
+      const g2Sorted = cfg.hasSecond ? [appState.explorer.matB, appState.explorer.patB].sort().join("") : "";
+      const pheno = cfg.phenoFn(g1Sorted, g2Sorted);
+
+      const swatch = document.getElementById("explorer-swatch");
+      swatch.style.background = pheno.color;
+      swatch.style.color = pheno.textColor;
+      swatch.textContent = pheno.badge;
+
+      document.getElementById("explorer-pheno-title").textContent = pheno.title;
+      document.getElementById("explorer-pheno-desc").textContent = pheno.desc;
+    }
+
+    function initExplorerEvents() {
+      document.getElementById("explorer-trait-select").addEventListener("change", (e) => {
+        appState.explorer.traitMode = e.target.value;
+        saveState();
+        renderExplorer();
+      });
+
+      document.getElementById("explorer-dominance-select").addEventListener("change", (e) => {
+        appState.explorer.dominance = e.target.value;
+        saveState();
+        renderExplorer();
+      });
+
+      const infoBox = document.getElementById("explorer-info-box");
+      document.getElementById("mat-chrom-rod").addEventListener("click", () => {
+        infoBox.innerHTML = "<strong>Mütterliches Chromosom:</strong> Dieses homologe Chromosom stammt aus der mütterlichen Keimzelle. Am Genort trägt es das mütterliche Allel, das mit dem väterlichen Allel den Genotyp bildet.";
+      });
+      document.getElementById("pat-chrom-rod").addEventListener("click", () => {
+        infoBox.innerHTML = "<strong>Väterliches Chromosom:</strong> Dieses homologe Chromosom stammt aus der väterlichen Keimzelle. Es hat denselben Aufbau und dieselbe Genort-Abfolge wie das mütterliche Chromosom, kann aber andere Allele tragen.";
+      });
+      document.querySelectorAll(".locus-band").forEach((band) => {
+        band.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const allele = band.textContent;
+          infoBox.innerHTML = `<strong>Genort &amp; Allel „${allele}“:</strong> Der Genort (Locus) legt fest, welches Gen hier liegt. „${allele}“ ist eine konkrete Allel-Ausprägung dieses Gens. Bei der Keimzellbildung in der Meiose werden homologe Chromosomen und damit die Allele voneinander getrennt.`;
+        });
+      });
+    }
+
+    /* ==================== TAB 1: 4-PHASEN-MEIOSE-SIMULATION ==================== */
+    const MEIOSIS_PHASE_DESCRIPTIONS = [
+      {
+        title: "1. Interphase (G1-Phase): Diploide Ausgangszelle mit 1-Chromatid-Chromosomen",
+        text: "Die Zelle ist diploid (2n). Jedes homologe Chromosom besteht aus einem Chromatid. Die Allele liegen paarweise auf den homologen Partnern vor."
+      },
+      {
+        title: "2. S-Phase (DNA-Replikation): 2-Chromatid-Chromosomen entstehen",
+        text: "Jedes Chromosom wird verdoppelt und besteht nun aus zwei identischen Schwesterchromatiden, die am Centromer zusammenhängen. Allele auf Schwesterchromatiden sind daher zunächst identisch."
+      },
+      {
+        title: "3. Meiose I (Reduktionsteilung): Homologe Chromosomenpaare werden getrennt",
+        text: "Die homologen Chromosomen lagern sich paarweise an und wandern zu entgegengesetzten Zellpolen. Dadurch halbiert sich der Chromosomensatz (2n → n) und die Allele eines Merkmalspaares werden voneinander getrennt."
+      },
+      {
+        title: "4. Meiose II (Äquationsteilung): Schwesterchromatiden werden getrennt",
+        text: "Die Schwesterchromatiden jedes Chromosoms werden getrennt. Es entstehen vier haploide Tochterzellen (n) mit jeweils einem Chromosomensatz und einer spezifischen Allel-Kombination."
+      }
+    ];
+
+    function drawSingleChromRod(x, y, width, height, fill, labelTop, labelBot, isReplicated) {
+      if (!isReplicated) {
+        return `
+          <g transform="translate(${x}, ${y})">
+            <rect x="${-width / 2}" y="${-height / 2}" width="${width}" height="${height}" rx="${width / 2}" fill="${fill}" stroke="#1e293b" stroke-width="1.8" />
+            <rect x="${-width / 2 - 2}" y="-5" width="${width + 4}" height="10" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.4" />
+            ${labelTop ? `<text x="0" y="${-height / 2 + 16}" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${labelTop}</text>` : ""}
+            ${labelBot ? `<text x="0" y="${height / 2 - 6}" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${labelBot}</text>` : ""}
+          </g>
+        `;
+      }
+      // 2-Chromatid-Chromosom (leicht V-/X-förmig angedeutet)
+      const w = Math.max(7, width * 0.52);
+      return `
+        <g transform="translate(${x}, ${y})">
+          <rect x="${-w - 1}" y="${-height / 2}" width="${w}" height="${height}" rx="${w / 2}" fill="${fill}" stroke="#1e293b" stroke-width="1.5" />
+          <rect x="1" y="${-height / 2}" width="${w}" height="${height}" rx="${w / 2}" fill="${fill}" stroke="#1e293b" stroke-width="1.5" />
+          <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" />
+          ${labelTop ? `<text x="0" y="${-height / 2 + 15}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${labelTop}</text>` : ""}
+          ${labelBot ? `<text x="0" y="${height / 2 - 6}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${labelBot}</text>` : ""}
+        </g>
+      `;
+    }
+
+    function renderMeiosisSVG() {
+      const container = document.getElementById("meiosis-svg-container");
+      const mode = appState.meiosis.mode;
+      const step = appState.meiosis.step;
+      const isDouble = mode !== "single";
+      const isAlt = mode === "double-alt";
+      const replicated = step >= 1;
+
+      const matColor = "#fb7185";
+      const patColor = "#38bdf8";
+
+      // Allelzuordnung für Paar 1 (R/r) und Paar 2 (Y/y)
+      const p1Mat = "R";
+      const p1Pat = "r";
+      const p2Mat = isAlt ? "y" : "Y";
+      const p2Pat = isAlt ? "Y" : "y";
+
+      const badgeMap = {
+        "single": "1 Paar: Rr",
+        "double-std": "2 Paare: Standardanordnung (RrYy)",
+        "double-alt": "2 Paare: Alternative Anordnung (RrYy)"
+      };
+      document.getElementById("meiosis-mode-badge").textContent = badgeMap[mode];
+
+      document.querySelectorAll(".step-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.step) === step);
+      });
+
+      let svgContent = "";
+
+      if (step === 0 || step === 1) {
+        // Eine Zelle in der Mitte
+        const cx = 390;
+        const cy = 135;
+        svgContent += `<ellipse cx="${cx}" cy="${cy}" rx="230" ry="105" fill="#ffffff" stroke="#334155" stroke-width="2.2" />`;
+        svgContent += `<text x="${cx}" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Diploid (2n) · ${replicated ? "2-Chromatid-Chromosomen" : "1-Chromatid-Chromosomen"}</text>`;
+
+        if (!isDouble) {
+          svgContent += drawSingleChromRod(cx - 45, cy + 5, 16, 86, matColor, p1Mat, "", replicated);
+          svgContent += drawSingleChromRod(cx + 45, cy + 5, 16, 86, patColor, p1Pat, "", replicated);
+        } else {
+          // Paar 1 links, Paar 2 rechts
+          svgContent += drawSingleChromRod(cx - 110, cy + 5, 15, 82, matColor, p1Mat, "", replicated);
+          svgContent += drawSingleChromRod(cx - 58, cy + 5, 15, 82, patColor, p1Pat, "", replicated);
+          svgContent += drawSingleChromRod(cx + 58, cy + 5, 15, 82, matColor, p2Mat, "", replicated);
+          svgContent += drawSingleChromRod(cx + 110, cy + 5, 15, 82, patColor, p2Pat, "", replicated);
+        }
+      } else if (step === 2) {
+        // Meiose I: Zwei Zellen nach Trennung der homologen Chromosomen
+        svgContent += `<line x1="390" y1="20" x2="390" y2="250" stroke="#94a3b8" stroke-dasharray="6 4" stroke-width="1.5" />`;
+        svgContent += `<ellipse cx="205" cy="135" rx="165" ry="96" fill="#ffffff" stroke="#334155" stroke-width="2" />`;
+        svgContent += `<ellipse cx="575" cy="135" rx="165" ry="96" fill="#ffffff" stroke="#334155" stroke-width="2" />`;
+        svgContent += `<text x="205" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Tochterzelle A (n)</text>`;
+        svgContent += `<text x="575" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Tochterzelle B (n)</text>`;
+
+        if (!isDouble) {
+          svgContent += drawSingleChromRod(205, 142, 16, 82, matColor, p1Mat, "", true);
+          svgContent += drawSingleChromRod(575, 142, 16, 82, patColor, p1Pat, "", true);
+        } else {
+          // Linke Zelle erhält mütterliches Paar 1 (R) und mütterliches Paar 2 (Y bzw. y)
+          svgContent += drawSingleChromRod(175, 142, 15, 78, matColor, p1Mat, "", true);
+          svgContent += drawSingleChromRod(235, 142, 15, 78, matColor, p2Mat, "", true);
+          // Rechte Zelle erhält väterliches Paar 1 (r) und väterliches Paar 2 (y bzw. Y)
+          svgContent += drawSingleChromRod(545, 142, 15, 78, patColor, p1Pat, "", true);
+          svgContent += drawSingleChromRod(605, 142, 15, 78, patColor, p2Pat, "", true);
+        }
+      } else {
+        // Schritt 3: Meiose II -> 4 haploide Endzellen mit 1-Chromatid-Chromosomen
+        const centers = [105, 295, 485, 675];
+        centers.forEach((cx, idx) => {
+          svgContent += `<ellipse cx="${cx}" cy="135" rx="82" ry="86" fill="#ffffff" stroke="#334155" stroke-width="2" />`;
+          svgContent += `<text x="${cx}" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Zelle ${idx + 1} (n)</text>`;
+        });
+
+        if (!isDouble) {
+          svgContent += drawSingleChromRod(105, 142, 13, 68, matColor, p1Mat, "", false);
+          svgContent += drawSingleChromRod(295, 142, 13, 68, matColor, p1Mat, "", false);
+          svgContent += drawSingleChromRod(485, 142, 13, 68, patColor, p1Pat, "", false);
+          svgContent += drawSingleChromRod(675, 142, 13, 68, patColor, p1Pat, "", false);
+        } else {
+          // Paar-Kombinationen der 4 Zellen:
+          // Bei Standard: (R,Y), (R,Y), (r,y), (r,y)
+          // Bei Alternativ: (R,y), (R,y), (r,Y), (r,Y)
+          const combos = [
+            { a: p1Mat, b: p2Mat, c1: matColor, c2: matColor },
+            { a: p1Mat, b: p2Mat, c1: matColor, c2: matColor },
+            { a: p1Pat, b: p2Pat, c1: patColor, c2: patColor },
+            { a: p1Pat, b: p2Pat, c1: patColor, c2: patColor }
+          ];
+          combos.forEach((item, i) => {
+            const cx = centers[i];
+            svgContent += drawSingleChromRod(cx - 22, 142, 12, 66, item.c1, item.a, "", false);
+            svgContent += drawSingleChromRod(cx + 22, 142, 12, 66, item.c2, item.b, "", false);
+            svgContent += `<text x="${cx}" y="203" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f2952">${item.a}${item.b}</text>`;
+          });
+        }
+      }
+
+      container.innerHTML = `
+        <svg viewBox="0 0 780 265" role="img" aria-label="Meiose-Simulation">
+          ${svgContent}
+        </svg>
+      `;
+
+      const baseInfo = MEIOSIS_PHASE_DESCRIPTIONS[step];
+      let extraNote = "";
+      if (isDouble && step >= 2) {
+        extraNote = isAlt
+          ? " <strong>Alternative Anordnung:</strong> Durch die gedrehte Ausrichtung eines Paares in der Metaphase I entstehen hier die Kombinationen <strong>Ry</strong> und <strong>rY</strong>."
+          : " <strong>Standardanordnung:</strong> In dieser Ausrichtung entstehen die Kombinationen <strong>RY</strong> und <strong>ry</strong>.";
+      }
+      document.getElementById("meiosis-phase-text").innerHTML = `<strong>${baseInfo.title}</strong><br>${baseInfo.text}${extraNote}`;
+    }
+
+    function stopMeiosisPlay() {
+      appState.meiosis.playing = false;
+      if (meiosisTimer) {
+        clearInterval(meiosisTimer);
+        meiosisTimer = null;
+      }
+      const playBtn = document.getElementById("meiosis-play-btn");
+      if (playBtn) playBtn.textContent = "▶ Abspielen";
+    }
+
+    function initMeiosisEvents() {
+      document.querySelectorAll("[data-meiosis-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopMeiosisPlay();
+          appState.meiosis.mode = btn.dataset.meiosisMode;
+          document.querySelectorAll("[data-meiosis-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderMeiosisSVG();
+        });
+      });
+
+      document.querySelectorAll(".step-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopMeiosisPlay();
+          appState.meiosis.step = Number(btn.dataset.step);
+          renderMeiosisSVG();
+        });
+      });
+
+      document.getElementById("meiosis-prev-btn").addEventListener("click", () => {
+        stopMeiosisPlay();
+        appState.meiosis.step = (appState.meiosis.step + 3) % 4;
+        renderMeiosisSVG();
+      });
+
+      document.getElementById("meiosis-next-btn").addEventListener("click", () => {
+        stopMeiosisPlay();
+        appState.meiosis.step = (appState.meiosis.step + 1) % 4;
+        renderMeiosisSVG();
+      });
+
+      document.getElementById("meiosis-reset-btn").addEventListener("click", () => {
+        stopMeiosisPlay();
+        appState.meiosis.step = 0;
+        renderMeiosisSVG();
+      });
+
+      document.getElementById("meiosis-play-btn").addEventListener("click", () => {
+        if (appState.meiosis.playing) {
+          stopMeiosisPlay();
+          return;
+        }
+        appState.meiosis.playing = true;
+        document.getElementById("meiosis-play-btn").textContent = "⏸ Pause";
+        meiosisTimer = setInterval(() => {
+          appState.meiosis.step = (appState.meiosis.step + 1) % 4;
+          renderMeiosisSVG();
+        }, 1400);
+      });
+    }
+
+    /* ==================== TAB 2: KREUZUNGSSCHEMA-LABOR ==================== */
+    const GENOTYPE_OPTIONS = {
+      1: ["AA", "Aa", "aa"],
+      2: ["RRYY", "RrYy", "RRyy", "rrYY", "rryy"]
+    };
+
+    function getZygotesForParent(genotype, traitCount) {
+      if (traitCount === 1) {
+        return [genotype[0], genotype[1]];
+      }
+      const p1 = [genotype[0], genotype[1]];
+      const p2 = [genotype[2], genotype[3]];
+      const list = [];
+      for (const a of p1) {
+        for (const b of p2) {
+          list.push(`${a}${b}`);
+        }
+      }
+      return list;
+    }
+
+    function combineZygotes(z1, z2, traitCount) {
+      if (traitCount === 1) {
+        return [z1, z2].sort((a, b) => {
+          if (a === b) return 0;
+          if (a === a.toUpperCase() && b === b.toLowerCase()) return -1;
+          if (a === a.toLowerCase() && b === b.toUpperCase()) return 1;
+          return a.localeCompare(b);
+        }).join("");
+      }
+      // 2 Merkmale: Locus 1 (R/r) zusammen, Locus 2 (Y/y) zusammen
+      const locus1 = [z1[0], z2[0]].sort((a, b) => {
+        if (a === b) return 0;
+        return a === a.toUpperCase() ? -1 : 1;
+      }).join("");
+      const locus2 = [z1[1], z2[1]].sort((a, b) => {
+        if (a === b) return 0;
+        return a === a.toUpperCase() ? -1 : 1;
+      }).join("");
+      return `${locus1}${locus2}`;
+    }
+
+    function evaluatePhenotype(genotype, traitCount, inheritance) {
+      if (traitCount === 1) {
+        if (genotype === "AA") {
+          return { label: "Rot (reinerbig)", color: "#e11d48" };
+        }
+        if (genotype === "aa") {
+          return { label: "Weiß (rezessiv)", color: "#ffffff" };
+        }
+        if (inheritance === "intermediate") {
+          return { label: "Rosa (intermediär)", color: "#fda4af" };
+        }
+        return { label: "Rot (dominant)", color: "#e11d48" };
+      }
+
+      // 2 Merkmale: R/r (glatt/runzelig) und Y/y (gelb/grün)
+      const g1 = genotype.slice(0, 2);
+      const g2 = genotype.slice(2, 4);
+
+      let p1Label = g1.includes("R") ? "Glatt" : "Runzelig";
+      if (inheritance === "intermediate" && g1 === "Rr") {
+        p1Label = "Halbglatt";
+      }
+
+      let p2Label = g2.includes("Y") ? "Gelb" : "Grün";
+      if (inheritance === "intermediate" && g2 === "Yy") {
+        p2Label = "Hellgelb";
+      }
+
+      const color = g2.includes("Y") ? "#facc15" : "#4ade80";
+      return { label: `${p1Label} & ${p2Label}`, color };
+    }
+
+    function populateParentSelects() {
+      const count = appState.crossing.traitCount;
+      const options = GENOTYPE_OPTIONS[count];
+      const p1Sel = document.getElementById("parent1-select");
+      const p2Sel = document.getElementById("parent2-select");
+
+      if (!options.includes(appState.crossing.parent1)) {
+        appState.crossing.parent1 = count === 1 ? "Aa" : "RrYy";
+      }
+      if (!options.includes(appState.crossing.parent2)) {
+        appState.crossing.parent2 = count === 1 ? "Aa" : "RrYy";
+      }
+
+      p1Sel.innerHTML = options.map((g) => `<option value="${g}" ${appState.crossing.parent1 === g ? "selected" : ""}>${g}</option>`).join("");
+      p2Sel.innerHTML = options.map((g) => `<option value="${g}" ${appState.crossing.parent2 === g ? "selected" : ""}>${g}</option>`).join("");
+    }
+
+    function renderCrossingLab() {
+      const count = appState.crossing.traitCount;
+      const inheritance = appState.crossing.inheritance;
+      const p1Zygotes = getZygotesForParent(appState.crossing.parent1, count);
+      const p2Zygotes = getZygotesForParent(appState.crossing.parent2, count);
+
+      document.getElementById("p1-zygotes").innerHTML = p1Zygotes
+        .map((z, idx) => `<span class="zygote-chip" data-p1-idx="${idx}">Zygote ${z}</span>`)
+        .join("");
+
+      document.getElementById("p2-zygotes").innerHTML = p2Zygotes
+        .map((z, idx) => `<span class="zygote-chip" data-p2-idx="${idx}">Zygote ${z}</span>`)
+        .join("");
+
+      const fillMode = appState.crossing.fillMode;
+      const checkBtn = document.getElementById("check-grid-btn");
+      const hintBtn = document.getElementById("hint-grid-btn");
+      const toggleBtn = document.getElementById("toggle-fill-mode-btn");
+      toggleBtn.textContent = fillMode ? "✏ Selber-ausfüllen-Modus: AN" : "✏ Selber-ausfüllen-Modus: AUS";
+      toggleBtn.classList.toggle("active", fillMode);
+      checkBtn.style.display = fillMode ? "inline-flex" : "none";
+      hintBtn.style.display = fillMode ? "inline-flex" : "none";
+
+      let headerCells = p2Zygotes
+        .map((z2, colIdx) => `<th data-col="${colIdx}">Elter 2<br>Zygote <strong>${z2}</strong></th>`)
+        .join("");
+
+      let bodyRows = "";
+      const genoCounts = {};
+      const phenoCounts = {};
+      const totalCells = p1Zygotes.length * p2Zygotes.length;
+
+      p1Zygotes.forEach((z1, rowIdx) => {
+        let rowHtml = `<tr><th>Elter 1<br>Zygote <strong>${z1}</strong></th>`;
+        p2Zygotes.forEach((z2, colIdx) => {
+          const expectedGeno = combineZygotes(z1, z2, count);
+          const pheno = evaluatePhenotype(expectedGeno, count, inheritance);
+
+          genoCounts[expectedGeno] = (genoCounts[expectedGeno] || 0) + 1;
+          phenoCounts[pheno.label] = (phenoCounts[pheno.label] || 0) + 1;
+
+          const cellKey = `${count}-${inheritance}-${appState.crossing.parent1}-${appState.crossing.parent2}-${rowIdx}-${colIdx}`;
+          const savedVal = appState.crossing.userGrid[cellKey] || "";
+
+          if (fillMode) {
+            rowHtml += `
+              <td data-row="${rowIdx}" data-col="${colIdx}">
+                <input type="text" class="cell-input" data-cell-key="${cellKey}" data-expected="${expectedGeno}" value="${savedVal}" placeholder="z. B. ${expectedGeno}" aria-label="Genotyp Zelle ${rowIdx + 1}-${colIdx + 1}" />
+              </td>
+            `;
+          } else {
+            rowHtml += `
+              <td data-row="${rowIdx}" data-col="${colIdx}">
+                <span class="cell-geno">${expectedGeno}</span>
+                <span class="cell-pheno"><span class="pheno-swatch" style="background:${pheno.color};"></span>${pheno.label}</span>
+              </td>
+            `;
+          }
+        });
+        rowHtml += "</tr>";
+        bodyRows += rowHtml;
+      });
+
+      document.getElementById("punnett-container").innerHTML = `
+        <table class="punnett" id="punnett-table">
+          <thead>
+            <tr>
+              <th class="corner">Elter 1 (Zygote) \\ Elter 2 (Zygote)</th>
+              ${headerCells}
+            </tr>
+          </thead>
+          <tbody>${bodyRows}</tbody>
+        </table>
+      `;
+
+      // Hover-Hervorhebung passender Zygoten
+      const table = document.getElementById("punnett-table");
+      table.querySelectorAll("tbody td").forEach((td) => {
+        td.addEventListener("mouseenter", () => {
+          const r = td.dataset.row;
+          const c = td.dataset.col;
+          td.classList.add("cell-highlight");
+          document.querySelectorAll(`[data-p1-idx="${r}"]`).forEach((el) => el.classList.add("highlight"));
+          document.querySelectorAll(`[data-p2-idx="${c}"]`).forEach((el) => el.classList.add("highlight"));
+        });
+        td.addEventListener("mouseleave", () => {
+          td.classList.remove("cell-highlight");
+          document.querySelectorAll(".zygote-chip").forEach((el) => el.classList.remove("highlight"));
+        });
+      });
+
+      // Eingaben im Selber-ausfüllen-Modus sichern
+      if (fillMode) {
+        table.querySelectorAll(".cell-input").forEach((inp) => {
+          inp.addEventListener("input", () => {
+            appState.crossing.userGrid[inp.dataset.cellKey] = inp.value.trim();
+            inp.classList.remove("correct", "wrong");
+            saveState();
+          });
+        });
+      }
+
+      // Verteilungen rendern
+      renderDistributionList("geno-distribution", genoCounts, totalCells);
+      renderDistributionList("pheno-distribution", phenoCounts, totalCells);
+    }
+
+    function renderDistributionList(containerId, countsObj, total) {
+      const container = document.getElementById(containerId);
+      const entries = Object.entries(countsObj);
+      container.innerHTML = entries
+        .map(([label, cnt]) => {
+          const pct = Math.round((cnt / total) * 100);
+          return `
+            <div class="ratio-row">
+              <div class="ratio-top">
+                <span><strong>${label}</strong></span>
+                <span>${cnt} / ${total} (${pct} %)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function initCrossingEvents() {
+      document.getElementById("cross-trait-count").addEventListener("change", (e) => {
+        appState.crossing.traitCount = Number(e.target.value);
+        populateParentSelects();
+        saveState();
+        renderCrossingLab();
+      });
+
+      document.getElementById("cross-inheritance").addEventListener("change", (e) => {
+        appState.crossing.inheritance = e.target.value;
+        saveState();
+        renderCrossingLab();
+      });
+
+      document.getElementById("parent1-select").addEventListener("change", (e) => {
+        appState.crossing.parent1 = e.target.value;
+        saveState();
+        renderCrossingLab();
+      });
+
+      document.getElementById("parent2-select").addEventListener("change", (e) => {
+        appState.crossing.parent2 = e.target.value;
+        saveState();
+        renderCrossingLab();
+      });
+
+      document.getElementById("preset-testcross-btn").addEventListener("click", () => {
+        if (appState.crossing.traitCount === 1) {
+          appState.crossing.parent1 = "Aa";
+          appState.crossing.parent2 = "aa";
+        } else {
+          appState.crossing.parent1 = "RrYy";
+          appState.crossing.parent2 = "rryy";
+        }
+        populateParentSelects();
+        saveState();
+        renderCrossingLab();
+        showFeedback("grid-feedback", "Testkreuzung mit rezessiv-reinerbigem Partner eingestellt.");
+      });
+
+      document.getElementById("toggle-fill-mode-btn").addEventListener("click", () => {
+        appState.crossing.fillMode = !appState.crossing.fillMode;
+        document.getElementById("grid-feedback").textContent = "";
+        saveState();
+        renderCrossingLab();
+      });
+
+      document.getElementById("check-grid-btn").addEventListener("click", () => {
+        const inputs = document.querySelectorAll(".cell-input");
+        let correctCount = 0;
+        inputs.forEach((inp) => {
+          const val = inp.value.trim();
+          const exp = inp.dataset.expected;
+          if (val === exp) {
+            inp.classList.add("correct");
+            inp.classList.remove("wrong");
+            correctCount++;
+          } else {
+            inp.classList.add("wrong");
+            inp.classList.remove("correct");
+          }
+        });
+        showFeedback(
+          "grid-feedback",
+          `${correctCount} von ${inputs.length} Zygoten-Kombinationen korrekt eingetragen (auf exakte Groß-/Kleinschreibung achten).`,
+          correctCount !== inputs.length
+        );
+      });
+
+      document.getElementById("hint-grid-btn").addEventListener("click", () => {
+        const inputs = document.querySelectorAll(".cell-input");
+        inputs.forEach((inp) => {
+          if (!inp.value.trim()) {
+            inp.value = inp.dataset.expected;
+            appState.crossing.userGrid[inp.dataset.cellKey] = inp.dataset.expected;
+            inp.classList.remove("wrong");
+          }
+        });
+        saveState();
+        showFeedback("grid-feedback", "Leere Felder wurden mit den erwarteten Zygoten-Kombinationen ergänzt.");
+      });
+    }
+
+    /* ==================== TAB 3: AUFGABEN & PDF-EXPORT ==================== */
+    function renderTasksTab() {
+      document.getElementById("student-name").value = appState.student.name;
+      document.getElementById("student-class").value = appState.student.className;
+      document.getElementById("student-date").value = appState.student.date;
+
+      const container = document.getElementById("tasks-container");
+      container.innerHTML = TASKS_DATA.map((task) => {
+        const savedText = appState.answers[task.id] || "";
+        return `
+          <div class="task-card">
+            <h3 class="task-title">${task.title}</h3>
+            <p class="muted" style="margin:0 0 6px; color:var(--text);">${task.prompt}</p>
+            <textarea class="solution-area" data-task-id="${task.id}" placeholder="Hier deine Antwort und Begründung eintragen...">${savedText}</textarea>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div class="save-feedback" id="feedback-${task.id}"></div>
+              <button type="button" class="action-btn secondary save-task-btn" data-task-id="${task.id}">Antwort speichern</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".solution-area").forEach((area) => {
+        area.addEventListener("input", () => {
+          appState.answers[area.dataset.taskId] = area.value;
+          saveState();
+        });
+      });
+
+      container.querySelectorAll(".save-task-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tid = btn.dataset.taskId;
+          const area = container.querySelector(`.solution-area[data-task-id="${tid}"]`);
+          appState.answers[tid] = area ? area.value : "";
+          saveState();
+          showFeedback(`feedback-${tid}`, "Antwort gespeichert.");
+        });
+      });
+    }
+
+    function initTaskAndPdfEvents() {
+      // Zusatzaufgabe in Tab 1 speichern
+      const extraInput = document.getElementById("extra-alt-arrangement-input");
+      extraInput.value = appState.answers["task-alt-arrangement"] || "";
+      extraInput.addEventListener("input", () => {
+        appState.answers["task-alt-arrangement"] = extraInput.value;
+        saveState();
+      });
+
+      document.querySelector('.save-task-btn[data-task-id="task-alt-arrangement"]').addEventListener("click", () => {
+        appState.answers["task-alt-arrangement"] = extraInput.value;
+        saveState();
+        showFeedback("feedback-task-alt-arrangement", "Antwort zur Zusatzaufgabe gespeichert.");
+      });
+
+      // Schülerdaten in Tab 3
+      document.getElementById("student-name").addEventListener("input", (e) => {
+        appState.student.name = e.target.value;
+        saveState();
+      });
+      document.getElementById("student-class").addEventListener("input", (e) => {
+        appState.student.className = e.target.value;
+        saveState();
+      });
+      document.getElementById("student-date").addEventListener("input", (e) => {
+        appState.student.date = e.target.value;
+        saveState();
+      });
+
+      const triggerPdfExport = () => {
+        // Aktuelle Werte aus allen Textfeldern übernehmen
+        document.querySelectorAll("textarea[data-task-id]").forEach((ta) => {
+          appState.answers[ta.dataset.taskId] = ta.value;
+        });
+        saveState();
+
+        const metaBar = document.getElementById("print-meta-bar");
+        metaBar.innerHTML = `
+          <span><strong>Name:</strong> ${appState.student.name || "______________________"}</span>
+          <span><strong>Klasse:</strong> ${appState.student.className || "____________"}</span>
+          <span><strong>Datum:</strong> ${appState.student.date || "____________"}</span>
+        `;
+
+        const allPrintItems = [
+          {
+            title: "Zusatzaufgabe: Standardanordnung vs. Alternative Anordnung in der Meiose I",
+            prompt: "Erkläre, warum für das Entstehen aller vier Gametentypen (RY, Ry, rY, ry) beide Anordnungen notwendig sind und beurteile, was sich bei eng gekoppelten Genen auf demselben Chromosom sowie bei Crossing-over ändert.",
+            answer: appState.answers["task-alt-arrangement"] || ""
+          },
+          ...TASKS_DATA.map((t) => ({
+            title: t.title,
+            prompt: t.prompt,
+            answer: appState.answers[t.id] || ""
+          }))
+        ];
+
+        document.getElementById("print-tasks-list").innerHTML = allPrintItems
+          .map((item) => `
+            <div class="print-task">
+              <div style="font-weight:700; margin-bottom:4px;">${item.title}</div>
+              <div style="font-size:9.8pt; color:#334155;">${item.prompt}</div>
+              <div class="print-answer">${item.answer ? item.answer.replace(/</g, "&lt;").replace(/>/g, "&gt;") : "<em>Keine Eingabe vorhanden</em>"}</div>
+            </div>
+          `)
+          .join("");
+
+        window.print();
+      };
+
+      document.getElementById("header-pdf-btn").addEventListener("click", triggerPdfExport);
+      document.getElementById("tab-pdf-btn").addEventListener("click", triggerPdfExport);
+    }
+
+    /* ==================== INITIALISIERUNG ==================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      initTabs();
+      initExplorerEvents();
+      initMeiosisEvents();
+      initCrossingEvents();
+      initTaskAndPdfEvents();
+
+      document.getElementById("explorer-trait-select").value = appState.explorer.traitMode;
+      document.getElementById("explorer-dominance-select").value = appState.explorer.dominance;
+      document.getElementById("cross-trait-count").value = String(appState.crossing.traitCount);
+      document.getElementById("cross-inheritance").value = appState.crossing.inheritance;
+      populateParentSelects();
+
+      renderExplorer();
+      renderMeiosisSVG();
+      renderCrossingLab();
+      renderTasksTab();
+    });
+  </script>
+</body>
+</html>
